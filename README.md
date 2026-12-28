@@ -1,29 +1,29 @@
 # LobbyPortals
 
-Портали з блоків для лобі на Axolotl-PM: гравець торкається порталу, і виконується команда.
+Block portals for Axolotl-PM lobbies: a player touches a portal and a command runs.
 
-## Встановлення
+## Installation
 
-Покладіть папку плагіна в `plugins/` (для папки з вихідним кодом потрібен DevTools) або зберіть із неї `.phar`.
+Put the plugin folder into `plugins/` (running from source requires DevTools) or build a `.phar` from it.
 
-## Приклад
+## Example
 
 ```
 /portal create survival
-(зламати два протилежні блоки, вони не зникнуть)
+(break two opposite blocks, they stay in place)
 /portal command survival player transferserver example.com 19132
 /portal done
 ```
 
-## Команди
+## Commands
 
-| Команда | Дія |
+| Command | Action |
 |---|---|
-| `create <назва>` / `edit <назва>` | почати редагування |
-| `mode <wall\|fill>` | стіна (зокрема діагональна) або заповнений об’єм |
-| `pos` | вибрати блок, у якому ви стоїте (якщо блок не ламається) |
-| `remove` | увімкнути видалення полотен зламом блока |
-| `undo` | прибрати останнє полотно |
-| `done` | завершити редагування |
-| `command <назва> <player\|console> <команда>` | задати команду, `{player}` замінюється на нік |
-| `delete <назва>` / `list` | видалити портал / показати всі |
+| `create <name>` / `edit <name>` | start editing |
+| `mode <wall\|fill>` | wall (including diagonal) or filled volume |
+| `pos` | select the block you are standing in (if a block cannot be broken) |
+| `remove` | toggle removing canvases by breaking a block |
+| `undo` | remove the last canvas |
+| `done` | finish editing |
+| `command <name> <player\|console> <command>` | set the command, `{player}` is replaced with the player name |
+| `delete <name>` / `list` | delete a portal / list all |
