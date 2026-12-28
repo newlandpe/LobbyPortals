@@ -40,6 +40,8 @@ Edit in creative mode: adventure mode usually does not let the client break bloc
 
 ## Installation
 
+To get started with LobbyPortals, follow these steps:
+
 1. Download `LobbyPortals.phar` from the [Build workflow artifacts](https://github.com/newlandpe/LobbyPortals/actions/workflows/build.yml) or the [Releases page](https://github.com/newlandpe/LobbyPortals/releases).
 2. Place `LobbyPortals.phar` in your server's `plugins/` directory.
 3. Start the server. The plugin creates its configuration and locale files in `plugin_data/LobbyPortals/`.
