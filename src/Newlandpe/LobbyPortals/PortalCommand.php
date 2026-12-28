@@ -31,12 +31,29 @@ use Newlandpe\Language\PluginTranslator;
 use pocketmine\command\Command;
 use pocketmine\command\CommandSender;
 use pocketmine\player\Player;
+use pocketmine\plugin\PluginOwned;
 
-final class PortalCommand {
-	public function __construct(private PortalRegistry $registry, private Editor $editor, private PluginTranslator $translator) {}
+final class PortalCommand extends Command implements PluginOwned {
+	public function __construct(
+		private Main $plugin,
+		private PortalRegistry $registry,
+		private Editor $editor,
+		private PluginTranslator $translator
+	) {
+		parent::__construct(
+			"portal",
+			$translator->translate($translator->getDefaultLocale(), "messages.command_description"),
+			"/portal <create|edit|command|mode|pos|remove|undo|done|delete|list>"
+		);
+		$this->setPermission("lobbyportals.admin");
+	}
+
+	public function getOwningPlugin() : Main {
+		return $this->plugin;
+	}
 
 	/** @param list<string> $args */
-	public function execute(CommandSender $sender, Command $command, array $args) : bool {
+	public function execute(CommandSender $sender, string $commandLabel, array $args) : bool {
 		$action = array_shift($args);
 		$name = $args[0] ?? null;
 
@@ -105,7 +122,8 @@ final class PortalCommand {
 		$session = $this->editor->session($sender);
 		if ($session === null) {
 			if ($action === null) {
-				return false;
+				$sender->sendMessage($this->getUsage());
+				return true;
 			}
 			$sender->sendMessage($this->translator->translateFor($sender, "messages.edit_first"));
 			return true;
@@ -137,7 +155,8 @@ final class PortalCommand {
 				$sender->sendMessage($this->translator->translateFor($sender, "messages.done"));
 				return true;
 			default:
-				return false;
+				$sender->sendMessage($this->getUsage());
+				return true;
 		}
 	}
 }

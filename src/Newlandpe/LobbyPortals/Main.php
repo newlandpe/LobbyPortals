@@ -28,15 +28,11 @@ declare(strict_types=1);
 namespace Newlandpe\LobbyPortals;
 
 use Newlandpe\Language\PluginTranslator;
-use pocketmine\command\Command;
-use pocketmine\command\CommandSender;
 use pocketmine\plugin\PluginBase;
 use pocketmine\scheduler\ClosureTask;
 use pocketmine\utils\Config;
 
 final class Main extends PluginBase {
-	private PortalCommand $portalCommand;
-
 	protected function onEnable() : void {
 		$this->saveDefaultConfig();
 		$this->saveResource("languages/en_US.yml");
@@ -48,7 +44,7 @@ final class Main extends PluginBase {
 		);
 		$registry = new PortalRegistry(new Config($this->getDataFolder() . "portals.yml", Config::YAML));
 		$editor = new Editor($registry, $translator, (int) $this->getConfig()->get("max-canvas-blocks", 4096));
-		$this->portalCommand = new PortalCommand($registry, $editor, $translator);
+		$this->getServer()->getCommandMap()->register("lobbyportals", new PortalCommand($this, $registry, $editor, $translator));
 
 		$plugins = $this->getServer()->getPluginManager();
 		$plugins->registerEvents(new EditListener($this, $editor), $this);
@@ -60,9 +56,5 @@ final class Main extends PluginBase {
 				$editor->render($player);
 			}
 		}), 20);
-	}
-
-	public function onCommand(CommandSender $sender, Command $command, string $label, array $args) : bool {
-		return $this->portalCommand->execute($sender, $command, array_values($args));
 	}
 }
