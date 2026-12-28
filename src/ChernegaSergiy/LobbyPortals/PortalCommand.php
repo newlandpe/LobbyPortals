@@ -72,7 +72,7 @@ final class PortalCommand{
 				return true;
 			}
 			$this->editor->start($sender, $portal);
-			$sender->sendMessage("Редагування «{$name}»: тапніть по двох блоках, потім /portal done");
+			$sender->sendMessage("Редагування «{$name}»: зламайте два блоки (вони не зникнуть), потім /portal done");
 			return true;
 		}
 
@@ -101,7 +101,7 @@ final class PortalCommand{
 				$session->removing = !$session->removing;
 				$session->first = null;
 				$this->editor->render($sender);
-				$sender->sendMessage($session->removing ? "Видалення: тапніть по полотну" : "Режим видалення вимкнено");
+				$sender->sendMessage($session->removing ? "Видалення: зламайте блок полотна" : "Режим видалення вимкнено");
 				return true;
 			case "undo":
 				$sender->sendMessage($this->editor->undo($sender) ? "Останнє полотно прибрано" : "Нема що прибирати");
