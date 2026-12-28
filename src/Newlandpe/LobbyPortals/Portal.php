@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace ChernegaSergiy\LobbyPortals;
+namespace Newlandpe\LobbyPortals;
 
 final class Portal{
 	public const AS_PLAYER = "player";

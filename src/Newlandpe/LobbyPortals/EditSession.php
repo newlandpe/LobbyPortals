@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace ChernegaSergiy\LobbyPortals;
+namespace Newlandpe\LobbyPortals;
 
 use pocketmine\math\Vector3;
 

@@ -1,7 +1,7 @@
 name: LobbyPortals
 version: 0.1.0
 api: 5.0.0
-main: ChernegaSergiy\LobbyPortals\Main
+main: Newlandpe\LobbyPortals\Main
 author: ChernegaSergiy
 description: Block portals that run commands
 
