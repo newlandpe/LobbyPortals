@@ -34,7 +34,7 @@ use pocketmine\plugin\Plugin;
 use pocketmine\scheduler\ClosureTask;
 
 final class EditListener implements Listener {
-	public function __construct(private Plugin $plugin, private Editor $editor){}
+	public function __construct(private Plugin $plugin, private Editor $editor) {}
 
 	/**
 	 * Breaking is a deliberate action, unlike tapping. Adventure mode and

@@ -40,7 +40,7 @@ final class PortalListener implements Listener {
 	/** @var array<int, string> player id => portal the player is touching */
 	private array $inside = [];
 
-	public function __construct(private Plugin $plugin, private PortalRegistry $registry, private Editor $editor){}
+	public function __construct(private Plugin $plugin, private PortalRegistry $registry, private Editor $editor) {}
 
 	public function onMove(PlayerMoveEvent $event) : void {
 		$player = $event->getPlayer();

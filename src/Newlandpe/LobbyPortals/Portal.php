@@ -38,7 +38,7 @@ final class Portal {
 		public string $command = "",
 		public string $runAs = self::AS_PLAYER,
 		public array $canvases = []
-	){}
+	) {}
 
 	/** @return array<int, true> */
 	public function blocks() : array {

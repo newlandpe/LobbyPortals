@@ -38,5 +38,5 @@ final class EditSession {
 	public string $lastTap = "";
 	public float $lastTapTime = 0.0;
 
-	public function __construct(public readonly string $portal){}
+	public function __construct(public readonly string $portal) {}
 }
