@@ -4,6 +4,7 @@ api: 5.0.0
 main: Newlandpe\LobbyPortals\Main
 author: ChernegaSergiy
 description: "Block portals that run commands."
+website: https://github.com/newlandpe/LobbyPortals
 
 permissions:
   lobbyportals.admin:
