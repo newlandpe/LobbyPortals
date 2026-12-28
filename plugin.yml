@@ -1,0 +1,17 @@
+name: LobbyPortals
+version: 0.1.0
+api: 5.0.0
+main: ChernegaSergiy\LobbyPortals\Main
+author: ChernegaSergiy
+description: Block portals that run commands
+
+commands:
+  portal:
+    description: Manage lobby portals
+    usage: "/portal <create|edit|command|mode|pos|remove|undo|done|delete|list>"
+    permission: lobbyportals.admin
+
+permissions:
+  lobbyportals.admin:
+    description: Allows managing portals
+    default: op
