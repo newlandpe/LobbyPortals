@@ -25,8 +25,11 @@
 
 declare(strict_types=1);
 
-namespace Newlandpe\LobbyPortals;
+namespace Newlandpe\LobbyPortals\listener;
 
+use Newlandpe\LobbyPortals\edit\Editor;
+use Newlandpe\LobbyPortals\portal\Portal;
+use Newlandpe\LobbyPortals\portal\PortalRegistry;
 use pocketmine\console\ConsoleCommandSender;
 use pocketmine\event\Listener;
 use pocketmine\event\player\PlayerMoveEvent;

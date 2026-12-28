@@ -25,7 +25,7 @@
 
 declare(strict_types=1);
 
-namespace Newlandpe\LobbyPortals;
+namespace Newlandpe\LobbyPortals\portal;
 
 use pocketmine\math\Vector3;
 use pocketmine\world\World;

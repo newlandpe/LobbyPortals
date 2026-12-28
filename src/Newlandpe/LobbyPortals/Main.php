@@ -28,6 +28,11 @@ declare(strict_types=1);
 namespace Newlandpe\LobbyPortals;
 
 use Newlandpe\Language\PluginTranslator;
+use Newlandpe\LobbyPortals\command\PortalCommand;
+use Newlandpe\LobbyPortals\edit\Editor;
+use Newlandpe\LobbyPortals\listener\EditListener;
+use Newlandpe\LobbyPortals\listener\PortalListener;
+use Newlandpe\LobbyPortals\portal\PortalRegistry;
 use pocketmine\plugin\PluginBase;
 use pocketmine\scheduler\ClosureTask;
 use pocketmine\utils\Config;

@@ -25,9 +25,14 @@
 
 declare(strict_types=1);
 
-namespace Newlandpe\LobbyPortals;
+namespace Newlandpe\LobbyPortals\command;
 
 use Newlandpe\Language\PluginTranslator;
+use Newlandpe\LobbyPortals\edit\Editor;
+use Newlandpe\LobbyPortals\Main;
+use Newlandpe\LobbyPortals\portal\Canvas;
+use Newlandpe\LobbyPortals\portal\Portal;
+use Newlandpe\LobbyPortals\portal\PortalRegistry;
 use pocketmine\command\Command;
 use pocketmine\command\CommandSender;
 use pocketmine\player\Player;

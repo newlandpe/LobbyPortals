@@ -25,9 +25,12 @@
 
 declare(strict_types=1);
 
-namespace Newlandpe\LobbyPortals;
+namespace Newlandpe\LobbyPortals\edit;
 
 use Newlandpe\Language\PluginTranslator;
+use Newlandpe\LobbyPortals\portal\Canvas;
+use Newlandpe\LobbyPortals\portal\Portal;
+use Newlandpe\LobbyPortals\portal\PortalRegistry;
 use pocketmine\block\Block;
 use pocketmine\block\utils\DyeColor;
 use pocketmine\block\VanillaBlocks;

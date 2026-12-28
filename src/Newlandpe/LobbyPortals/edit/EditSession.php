@@ -25,8 +25,9 @@
 
 declare(strict_types=1);
 
-namespace Newlandpe\LobbyPortals;
+namespace Newlandpe\LobbyPortals\edit;
 
+use Newlandpe\LobbyPortals\portal\Canvas;
 use pocketmine\math\Vector3;
 
 final class EditSession {

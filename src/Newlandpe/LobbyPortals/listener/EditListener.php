@@ -25,8 +25,9 @@
 
 declare(strict_types=1);
 
-namespace Newlandpe\LobbyPortals;
+namespace Newlandpe\LobbyPortals\listener;
 
+use Newlandpe\LobbyPortals\edit\Editor;
 use pocketmine\event\block\BlockBreakEvent;
 use pocketmine\event\Listener;
 use pocketmine\event\player\PlayerQuitEvent;
