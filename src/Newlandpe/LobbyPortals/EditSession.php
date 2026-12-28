@@ -6,7 +6,7 @@ namespace Newlandpe\LobbyPortals;
 
 use pocketmine\math\Vector3;
 
-final class EditSession{
+final class EditSession {
 	public ?Vector3 $first = null;
 	public string $mode = Canvas::WALL;
 	public bool $removing = false;

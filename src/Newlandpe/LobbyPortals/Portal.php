@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Newlandpe\LobbyPortals;
 
-final class Portal{
+final class Portal {
 	public const AS_PLAYER = "player";
 	public const AS_CONSOLE = "console";
 
@@ -18,10 +18,10 @@ final class Portal{
 	){}
 
 	/** @return array<int, true> */
-	public function blocks() : array{
+	public function blocks() : array {
 		$blocks = [];
-		foreach($this->canvases as $canvas){
-			foreach($canvas->blocks() as $hash){
+		foreach ($this->canvases as $canvas) {
+			foreach ($canvas->blocks() as $hash) {
 				$blocks[$hash] = true;
 			}
 		}
@@ -29,9 +29,9 @@ final class Portal{
 	}
 
 	/** Removes the newest canvas that contains the block */
-	public function removeCanvasAt(int $hash) : bool{
-		for($i = count($this->canvases) - 1; $i >= 0; $i--){
-			if(in_array($hash, $this->canvases[$i]->blocks(), true)){
+	public function removeCanvasAt(int $hash) : bool {
+		for ($i = count($this->canvases) - 1; $i >= 0; $i--) {
+			if (in_array($hash, $this->canvases[$i]->blocks(), true)) {
 				array_splice($this->canvases, $i, 1);
 				return true;
 			}

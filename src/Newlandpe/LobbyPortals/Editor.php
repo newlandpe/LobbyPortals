@@ -14,47 +14,47 @@ use pocketmine\network\mcpe\protocol\UpdateBlockPacket;
 use pocketmine\player\Player;
 use pocketmine\world\World;
 
-final class Editor{
+final class Editor {
 	/** @var array<int, EditSession> player id => session */
 	private array $sessions = [];
 
 	public function __construct(private PortalRegistry $registry, private int $maxBlocks){}
 
-	public function session(Player $player) : ?EditSession{
+	public function session(Player $player) : ?EditSession {
 		return $this->sessions[$player->getId()] ?? null;
 	}
 
-	public function start(Player $player, Portal $portal) : void{
+	public function start(Player $player, Portal $portal) : void {
 		$this->stop($player);
 		$this->sessions[$player->getId()] = new EditSession($portal->name);
 		$this->render($player);
 	}
 
-	public function stop(Player $player) : void{
+	public function stop(Player $player) : void {
 		$session = $this->session($player);
-		if($session === null){
+		if ($session === null) {
 			return;
 		}
 		$portal = $this->registry->get($session->portal);
-		if($portal !== null && $player->getWorld()->getFolderName() === $portal->world){
+		if ($portal !== null && $player->getWorld()->getFolderName() === $portal->world) {
 			$this->restore($player, $session->shown);
 		}
 		unset($this->sessions[$player->getId()]);
 	}
 
 	/** Handles a selected block and returns a message for the player */
-	public function select(Player $player, Vector3 $pos) : string{
+	public function select(Player $player, Vector3 $pos) : string {
 		$session = $this->session($player);
 		$portal = $session === null ? null : $this->registry->get($session->portal);
-		if($session === null || $portal === null){
+		if ($session === null || $portal === null) {
 			return "Спочатку: /portal edit <назва>";
 		}
-		if($player->getWorld()->getFolderName() !== $portal->world){
+		if ($player->getWorld()->getFolderName() !== $portal->world) {
 			return "Цей портал у світі «{$portal->world}»";
 		}
 
-		if($session->removing){
-			if(!$portal->removeCanvasAt(World::blockHash($pos->getFloorX(), $pos->getFloorY(), $pos->getFloorZ()))){
+		if ($session->removing) {
+			if (!$portal->removeCanvasAt(World::blockHash($pos->getFloorX(), $pos->getFloorY(), $pos->getFloorZ()))) {
 				return "Тут немає полотна цього порталу";
 			}
 			$this->registry->save();
@@ -62,7 +62,7 @@ final class Editor{
 			return "Полотно видалено";
 		}
 
-		if($session->first === null){
+		if ($session->first === null) {
 			$session->first = $pos->floor();
 			$this->render($player);
 			return "Перша точка вибрана, виберіть другу";
@@ -75,22 +75,22 @@ final class Editor{
 		return $message;
 	}
 
-	private function addCanvas(Portal $portal, Canvas $canvas) : string{
-		if($canvas->size() > $this->maxBlocks){
+	private function addCanvas(Portal $portal, Canvas $canvas) : string {
+		if ($canvas->size() > $this->maxBlocks) {
 			return "Завелике полотно: {$canvas->size()} блоків, ліміт {$this->maxBlocks}";
 		}
 		$own = $portal->blocks();
 		$new = 0;
-		foreach($canvas->blocks() as $hash){
+		foreach ($canvas->blocks() as $hash) {
 			$other = $this->registry->at($portal->world, $hash);
-			if($other !== null && $other !== $portal){
+			if ($other !== null && $other !== $portal) {
 				return "Перетин із порталом «{$other->name}»";
 			}
-			if(!isset($own[$hash])){
+			if (!isset($own[$hash])) {
 				$new++;
 			}
 		}
-		if($new === 0){
+		if ($new === 0) {
 			return "Ці блоки вже належать порталу";
 		}
 		$portal->canvases[] = $canvas;
@@ -98,10 +98,10 @@ final class Editor{
 		return "Полотно додано (+$new)";
 	}
 
-	public function undo(Player $player) : bool{
+	public function undo(Player $player) : bool {
 		$session = $this->session($player);
 		$portal = $session === null ? null : $this->registry->get($session->portal);
-		if($portal === null || count($portal->canvases) === 0){
+		if ($portal === null || count($portal->canvases) === 0) {
 			return false;
 		}
 		array_pop($portal->canvases);
@@ -111,32 +111,32 @@ final class Editor{
 	}
 
 	/** Redraws the preview: own blocks lime, foreign red, first point yellow */
-	public function render(Player $player) : void{
+	public function render(Player $player) : void {
 		$session = $this->session($player);
 		$portal = $session === null ? null : $this->registry->get($session->portal);
-		if($session === null || $portal === null || $player->getWorld()->getFolderName() !== $portal->world){
+		if ($session === null || $portal === null || $player->getWorld()->getFolderName() !== $portal->world) {
 			return;
 		}
 
 		$glass = fn(DyeColor $color) : Block => VanillaBlocks::STAINED_GLASS()->setColor($color);
 		$wanted = [];
-		foreach($this->registry->all() as $other){
-			if($other->world === $portal->world){
+		foreach ($this->registry->all() as $other) {
+			if ($other->world === $portal->world) {
 				$block = $glass($other === $portal ? DyeColor::LIME : DyeColor::RED);
-				foreach($other->blocks() as $hash => $_){
+				foreach ($other->blocks() as $hash => $_) {
 					$wanted[$hash] = $block;
 				}
 			}
 		}
 		$first = $session->first;
-		if($first !== null){
+		if ($first !== null) {
 			$wanted[World::blockHash($first->getFloorX(), $first->getFloorY(), $first->getFloorZ())] = $glass(DyeColor::YELLOW);
 		}
 
 		$this->restore($player, array_diff_key($session->shown, $wanted));
 		$translator = TypeConverter::getInstance()->getBlockTranslator();
 		$session->shown = [];
-		foreach($wanted as $hash => $block){
+		foreach ($wanted as $hash => $block) {
 			World::getBlockXYZ($hash, $x, $y, $z);
 			$player->getNetworkSession()->sendDataPacket(UpdateBlockPacket::create(
 				new BlockPosition($x, $y, $z),
@@ -149,16 +149,16 @@ final class Editor{
 	}
 
 	/** @param array<int, true> $hashes */
-	private function restore(Player $player, array $hashes) : void{
+	private function restore(Player $player, array $hashes) : void {
 		$world = $player->getWorld();
 		$positions = [];
-		foreach($hashes as $hash => $_){
+		foreach ($hashes as $hash => $_) {
 			World::getBlockXYZ($hash, $x, $y, $z);
-			if($world->isChunkLoaded($x >> 4, $z >> 4)){
+			if ($world->isChunkLoaded($x >> 4, $z >> 4)) {
 				$positions[] = new Vector3($x, $y, $z);
 			}
 		}
-		foreach($world->createBlockUpdatePackets($positions) as $packet){
+		foreach ($world->createBlockUpdatePackets($positions) as $packet) {
 			$player->getNetworkSession()->sendDataPacket($packet);
 		}
 	}

@@ -7,7 +7,7 @@ namespace Newlandpe\LobbyPortals;
 use pocketmine\math\Vector3;
 use pocketmine\world\World;
 
-final class Canvas{
+final class Canvas {
 	public const WALL = "wall";
 	public const FILL = "fill";
 
@@ -18,8 +18,8 @@ final class Canvas{
 	private int $y2;
 	private int $z2;
 
-	public function __construct(Vector3 $a, Vector3 $b, private string $mode){
-		if($mode !== self::WALL && $mode !== self::FILL){
+	public function __construct(Vector3 $a, Vector3 $b, private string $mode) {
+		if ($mode !== self::WALL && $mode !== self::FILL) {
 			throw new \InvalidArgumentException("Unknown canvas mode: $mode");
 		}
 		[$this->x1, $this->y1, $this->z1] = [$a->getFloorX(), $a->getFloorY(), $a->getFloorZ()];
@@ -27,7 +27,7 @@ final class Canvas{
 	}
 
 	/** Number of blocks, computed without generating them */
-	public function size() : int{
+	public function size() : int {
 		$dx = abs($this->x2 - $this->x1);
 		$dy = abs($this->y2 - $this->y1);
 		$dz = abs($this->z2 - $this->z1);
@@ -37,15 +37,15 @@ final class Canvas{
 	}
 
 	/** @return list<int> block hashes */
-	public function blocks() : array{
+	public function blocks() : array {
 		$result = [];
 		$minY = min($this->y1, $this->y2);
 		$maxY = max($this->y1, $this->y2);
 
-		if($this->mode === self::FILL){
-			for($x = min($this->x1, $this->x2); $x <= max($this->x1, $this->x2); $x++){
-				for($z = min($this->z1, $this->z2); $z <= max($this->z1, $this->z2); $z++){
-					for($y = $minY; $y <= $maxY; $y++){
+		if ($this->mode === self::FILL) {
+			for ($x = min($this->x1, $this->x2); $x <= max($this->x1, $this->x2); $x++) {
+				for ($z = min($this->z1, $this->z2); $z <= max($this->z1, $this->z2); $z++) {
+					for ($y = $minY; $y <= $maxY; $y++) {
 						$result[] = World::blockHash($x, $y, $z);
 					}
 				}
@@ -56,11 +56,11 @@ final class Canvas{
 		$dx = $this->x2 - $this->x1;
 		$dz = $this->z2 - $this->z1;
 		$steps = max(abs($dx), abs($dz));
-		for($i = 0; $i <= $steps; $i++){
+		for ($i = 0; $i <= $steps; $i++) {
 			$t = $steps === 0 ? 0 : $i / $steps;
 			$x = $this->x1 + (int) round($dx * $t);
 			$z = $this->z1 + (int) round($dz * $t);
-			for($y = $minY; $y <= $maxY; $y++){
+			for ($y = $minY; $y <= $maxY; $y++) {
 				$result[] = World::blockHash($x, $y, $z);
 			}
 		}
@@ -68,7 +68,7 @@ final class Canvas{
 	}
 
 	/** @return array{pos1: list<int>, pos2: list<int>, mode: string} */
-	public function toArray() : array{
+	public function toArray() : array {
 		return [
 			"pos1" => [$this->x1, $this->y1, $this->z1],
 			"pos2" => [$this->x2, $this->y2, $this->z2],
@@ -77,7 +77,7 @@ final class Canvas{
 	}
 
 	/** @param array{pos1: list<int>, pos2: list<int>, mode: string} $data */
-	public static function fromArray(array $data) : self{
+	public static function fromArray(array $data) : self {
 		return new self(new Vector3(...$data["pos1"]), new Vector3(...$data["pos2"]), $data["mode"]);
 	}
 }
