@@ -14,20 +14,18 @@ LobbyPortals is an Axolotl-PM lobby plugin that turns any blocks into portals wh
 
 ## Commands & Permissions
 
-All subcommands of `/portal` require `lobbyportals.command.admin` (default: `op`).
-
-| Command | Description |
-| --- | --- |
-| `/portal create <name>` | Create a portal in the current world and start editing it. |
-| `/portal edit <name>` | Edit an existing portal. |
-| `/portal mode <wall\|fill>` | Choose a wall (including diagonal) or a filled volume. |
-| `/portal pos` | Select the block you are standing in. |
-| `/portal remove` | Toggle removing canvases by breaking a block. |
-| `/portal undo` | Remove the last canvas. |
-| `/portal done` | Finish editing. |
-| `/portal command <name> <player\|console> <command>` | Set the command; `{player}` is replaced with the player name. |
-| `/portal delete <name>` | Delete a portal. |
-| `/portal list` | List all portals. |
+| Command | Permission | Default | Description |
+| --- | --- | --- | --- |
+| `/portal create <name>` | `lobbyportals.command.admin` | `op` | Create a portal in the current world and start editing it. |
+| `/portal edit <name>` | `lobbyportals.command.admin` | `op` | Edit an existing portal. |
+| `/portal mode <wall\|fill>` | `lobbyportals.command.admin` | `op` | Choose a wall (including diagonal) or a filled volume. |
+| `/portal pos` | `lobbyportals.command.admin` | `op` | Select the block you are standing in. |
+| `/portal remove` | `lobbyportals.command.admin` | `op` | Toggle removing canvases by breaking a block. |
+| `/portal undo` | `lobbyportals.command.admin` | `op` | Remove the last canvas. |
+| `/portal done` | `lobbyportals.command.admin` | `op` | Finish editing. |
+| `/portal command <name> <player\|console> <command>` | `lobbyportals.command.admin` | `op` | Set the command; `{player}` is replaced with the player name. |
+| `/portal delete <name>` | `lobbyportals.command.admin` | `op` | Delete a portal. |
+| `/portal list` | `lobbyportals.command.admin` | `op` | List all portals. |
 
 ## Usage
 
