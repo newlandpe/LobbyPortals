@@ -14,7 +14,7 @@ LobbyPortals is an Axolotl-PM lobby plugin that turns any blocks into portals wh
 
 ## Commands & Permissions
 
-All subcommands of `/portal` require `lobbyportals.admin` (default: `op`).
+All subcommands of `/portal` require `lobbyportals.command.admin` (default: `op`).
 
 | Command | Description |
 | --- | --- |

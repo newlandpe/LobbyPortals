@@ -7,6 +7,6 @@ description: "Block portals that run commands."
 website: https://github.com/newlandpe/LobbyPortals
 
 permissions:
-  lobbyportals.admin:
+  lobbyportals.command.admin:
     description: Allows managing portals
     default: op

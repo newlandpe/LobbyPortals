@@ -45,7 +45,7 @@ final class PortalCommand extends Command implements PluginOwned {
 			$translator->translate($translator->getDefaultLocale(), "messages.command_description"),
 			"/portal <create|edit|command|mode|pos|remove|undo|done|delete|list>"
 		);
-		$this->setPermission("lobbyportals.admin");
+		$this->setPermission("lobbyportals.command.admin");
 	}
 
 	public function getOwningPlugin() : Main {
