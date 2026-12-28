@@ -27,12 +27,13 @@ declare(strict_types=1);
 
 namespace Newlandpe\LobbyPortals;
 
+use Newlandpe\Language\PluginTranslator;
 use pocketmine\command\Command;
 use pocketmine\command\CommandSender;
 use pocketmine\player\Player;
 
 final class PortalCommand {
-	public function __construct(private PortalRegistry $registry, private Editor $editor){}
+	public function __construct(private PortalRegistry $registry, private Editor $editor, private PluginTranslator $translator) {}
 
 	/** @param list<string> $args */
 	public function execute(CommandSender $sender, Command $command, array $args) : bool {
@@ -42,11 +43,13 @@ final class PortalCommand {
 		switch ($action) {
 			case "list":
 				$names = array_keys($this->registry->all());
-				$sender->sendMessage(count($names) === 0 ? "Порталів немає" : "Портали: " . implode(", ", $names));
+				$sender->sendMessage(count($names) === 0
+					? $this->translator->translateFor($sender, "messages.no_portals")
+					: $this->translator->translateFor($sender, "messages.portal_list", ["list" => implode(", ", $names)]));
 				return true;
 			case "delete":
 				if ($name === null || $this->registry->get($name) === null) {
-					$sender->sendMessage("Такого порталу немає");
+					$sender->sendMessage($this->translator->translateFor($sender, "messages.not_found"));
 					return true;
 				}
 				foreach ($sender->getServer()->getOnlinePlayers() as $player) {
@@ -55,47 +58,47 @@ final class PortalCommand {
 					}
 				}
 				$this->registry->delete($name);
-				$sender->sendMessage("Портал видалено");
+				$sender->sendMessage($this->translator->translateFor($sender, "messages.deleted"));
 				return true;
 			case "command":
 				$portal = $name === null ? null : $this->registry->get($name);
 				$runAs = $args[1] ?? "";
 				$line = ltrim(implode(" ", array_slice($args, 2)), "/");
 				if ($portal === null || ($runAs !== Portal::AS_PLAYER && $runAs !== Portal::AS_CONSOLE) || $line === "") {
-					$sender->sendMessage("/portal command <назва> <player|console> <команда з {player}>");
+					$sender->sendMessage($this->translator->translateFor($sender, "messages.command_usage"));
 					return true;
 				}
 				$portal->runAs = $runAs;
 				$portal->command = $line;
 				$this->registry->save();
-				$sender->sendMessage("Команду збережено");
+				$sender->sendMessage($this->translator->translateFor($sender, "messages.command_saved"));
 				return true;
 		}
 
 		if (!$sender instanceof Player) {
-			$sender->sendMessage("Ця дія доступна лише в грі");
+			$sender->sendMessage($this->translator->translateFor($sender, "messages.in_game_only"));
 			return true;
 		}
 
 		if ($action === "create" || $action === "edit") {
 			if ($name === null || preg_match('/^[\p{L}\p{N}_-]{1,32}$/u', $name) !== 1) {
-				$sender->sendMessage("Назва: 1–32 літери, цифри, _ або -");
+				$sender->sendMessage($this->translator->translateFor($sender, "messages.bad_name"));
 				return true;
 			}
 			$portal = $this->registry->get($name);
 			if ($action === "create") {
 				if ($portal !== null) {
-					$sender->sendMessage("Такий портал уже є");
+					$sender->sendMessage($this->translator->translateFor($sender, "messages.exists"));
 					return true;
 				}
 				$portal = new Portal($name, $sender->getWorld()->getFolderName());
 				$this->registry->add($portal);
 			} elseif ($portal === null) {
-				$sender->sendMessage("Такого порталу немає");
+				$sender->sendMessage($this->translator->translateFor($sender, "messages.not_found"));
 				return true;
 			}
 			$this->editor->start($sender, $portal);
-			$sender->sendMessage("Редагування «{$name}»: зламайте два блоки (вони не зникнуть), потім /portal done");
+			$sender->sendMessage($this->translator->translateFor($sender, "messages.editing", ["name" => $name]));
 			return true;
 		}
 
@@ -104,18 +107,18 @@ final class PortalCommand {
 			if ($action === null) {
 				return false;
 			}
-			$sender->sendMessage("Спочатку: /portal edit <назва>");
+			$sender->sendMessage($this->translator->translateFor($sender, "messages.edit_first"));
 			return true;
 		}
 
 		switch ($action) {
 			case "mode":
 				if ($name !== Canvas::WALL && $name !== Canvas::FILL) {
-					$sender->sendMessage("/portal mode <wall|fill>");
+					$sender->sendMessage($this->translator->translateFor($sender, "messages.mode_usage"));
 					return true;
 				}
 				$session->mode = $name;
-				$sender->sendMessage("Режим: $name");
+				$sender->sendMessage($this->translator->translateFor($sender, "messages.mode_set", ["mode" => $name]));
 				return true;
 			case "pos":
 				$sender->sendMessage($this->editor->select($sender, $sender->getPosition()->floor()));
@@ -124,14 +127,14 @@ final class PortalCommand {
 				$session->removing = !$session->removing;
 				$session->first = null;
 				$this->editor->render($sender);
-				$sender->sendMessage($session->removing ? "Видалення: зламайте блок полотна" : "Режим видалення вимкнено");
+				$sender->sendMessage($this->translator->translateFor($sender, $session->removing ? "messages.remove_on" : "messages.remove_off"));
 				return true;
 			case "undo":
-				$sender->sendMessage($this->editor->undo($sender) ? "Останнє полотно прибрано" : "Нема що прибирати");
+				$sender->sendMessage($this->translator->translateFor($sender, $this->editor->undo($sender) ? "messages.undone" : "messages.nothing_to_undo"));
 				return true;
 			case "done":
 				$this->editor->stop($sender);
-				$sender->sendMessage("Редагування завершено");
+				$sender->sendMessage($this->translator->translateFor($sender, "messages.done"));
 				return true;
 			default:
 				return false;

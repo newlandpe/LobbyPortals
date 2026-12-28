@@ -27,6 +27,7 @@ declare(strict_types=1);
 
 namespace Newlandpe\LobbyPortals;
 
+use Newlandpe\Language\PluginTranslator;
 use pocketmine\block\Block;
 use pocketmine\block\utils\DyeColor;
 use pocketmine\block\VanillaBlocks;
@@ -41,7 +42,7 @@ final class Editor {
 	/** @var array<int, EditSession> player id => session */
 	private array $sessions = [];
 
-	public function __construct(private PortalRegistry $registry, private int $maxBlocks){}
+	public function __construct(private PortalRegistry $registry, private PluginTranslator $translator, private int $maxBlocks){}
 
 	public function session(Player $player) : ?EditSession {
 		return $this->sessions[$player->getId()] ?? null;
@@ -70,55 +71,55 @@ final class Editor {
 		$session = $this->session($player);
 		$portal = $session === null ? null : $this->registry->get($session->portal);
 		if ($session === null || $portal === null) {
-			return "Спочатку: /portal edit <назва>";
+			return $this->translator->translateFor($player, "messages.edit_first");
 		}
 		if ($player->getWorld()->getFolderName() !== $portal->world) {
-			return "Цей портал у світі «{$portal->world}»";
+			return $this->translator->translateFor($player, "messages.wrong_world", ["world" => $portal->world]);
 		}
 
 		if ($session->removing) {
 			if (!$portal->removeCanvasAt(World::blockHash($pos->getFloorX(), $pos->getFloorY(), $pos->getFloorZ()))) {
-				return "Тут немає полотна цього порталу";
+				return $this->translator->translateFor($player, "messages.no_canvas");
 			}
 			$this->registry->save();
 			$this->render($player);
-			return "Полотно видалено";
+			return $this->translator->translateFor($player, "messages.canvas_removed");
 		}
 
 		if ($session->first === null) {
 			$session->first = $pos->floor();
 			$this->render($player);
-			return "Перша точка вибрана, виберіть другу";
+			return $this->translator->translateFor($player, "messages.first_point");
 		}
 
 		$canvas = new Canvas($session->first, $pos, $session->mode);
 		$session->first = null;
-		$message = $this->addCanvas($portal, $canvas);
+		$message = $this->addCanvas($player, $portal, $canvas);
 		$this->render($player);
 		return $message;
 	}
 
-	private function addCanvas(Portal $portal, Canvas $canvas) : string {
+	private function addCanvas(Player $player, Portal $portal, Canvas $canvas) : string {
 		if ($canvas->size() > $this->maxBlocks) {
-			return "Завелике полотно: {$canvas->size()} блоків, ліміт {$this->maxBlocks}";
+			return $this->translator->translateFor($player, "messages.too_big", ["size" => $canvas->size(), "limit" => $this->maxBlocks]);
 		}
 		$own = $portal->blocks();
 		$new = 0;
 		foreach ($canvas->blocks() as $hash) {
 			$other = $this->registry->at($portal->world, $hash);
 			if ($other !== null && $other !== $portal) {
-				return "Перетин із порталом «{$other->name}»";
+				return $this->translator->translateFor($player, "messages.overlap", ["name" => $other->name]);
 			}
 			if (!isset($own[$hash])) {
 				$new++;
 			}
 		}
 		if ($new === 0) {
-			return "Ці блоки вже належать порталу";
+			return $this->translator->translateFor($player, "messages.duplicate");
 		}
 		$portal->canvases[] = $canvas;
 		$this->registry->save();
-		return "Полотно додано (+$new)";
+		return $this->translator->translateFor($player, "messages.canvas_added", ["count" => $new]);
 	}
 
 	public function undo(Player $player) : bool {

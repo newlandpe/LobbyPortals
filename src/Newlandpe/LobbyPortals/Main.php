@@ -27,6 +27,7 @@ declare(strict_types=1);
 
 namespace Newlandpe\LobbyPortals;
 
+use Newlandpe\Language\PluginTranslator;
 use pocketmine\command\Command;
 use pocketmine\command\CommandSender;
 use pocketmine\plugin\PluginBase;
@@ -38,9 +39,16 @@ final class Main extends PluginBase {
 
 	protected function onEnable() : void {
 		$this->saveDefaultConfig();
+		$this->saveResource("languages/en_US.yml");
+		$this->saveResource("languages/uk_UA.yml");
+		$translator = PluginTranslator::fromDirectory(
+			$this,
+			$this->getDataFolder() . "languages",
+			defaultLocale: (string) $this->getConfig()->get("language", "en_US")
+		);
 		$registry = new PortalRegistry(new Config($this->getDataFolder() . "portals.yml", Config::YAML));
-		$editor = new Editor($registry, (int) $this->getConfig()->get("max-canvas-blocks", 4096));
-		$this->portalCommand = new PortalCommand($registry, $editor);
+		$editor = new Editor($registry, $translator, (int) $this->getConfig()->get("max-canvas-blocks", 4096));
+		$this->portalCommand = new PortalCommand($registry, $editor, $translator);
 
 		$plugins = $this->getServer()->getPluginManager();
 		$plugins->registerEvents(new EditListener($this, $editor), $this);
