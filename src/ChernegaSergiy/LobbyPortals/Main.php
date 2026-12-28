@@ -20,7 +20,7 @@ final class Main extends PluginBase{
 		$this->portalCommand = new PortalCommand($registry, $editor);
 
 		$plugins = $this->getServer()->getPluginManager();
-		$plugins->registerEvents(new EditListener($editor), $this);
+		$plugins->registerEvents(new EditListener($this, $editor), $this);
 		$plugins->registerEvents(new PortalListener($this, $registry, $editor), $this);
 
 		//chunk reloads and block updates wipe the fake blocks
