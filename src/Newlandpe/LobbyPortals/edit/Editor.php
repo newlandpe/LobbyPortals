@@ -27,7 +27,7 @@ declare(strict_types=1);
 
 namespace Newlandpe\LobbyPortals\edit;
 
-use Newlandpe\Language\PluginTranslator;
+use Newlandpe\Language\TranslatorInterface;
 use Newlandpe\LobbyPortals\portal\Canvas;
 use Newlandpe\LobbyPortals\portal\Portal;
 use Newlandpe\LobbyPortals\portal\PortalRegistry;
@@ -45,7 +45,7 @@ final class Editor {
 	/** @var array<int, EditSession> player id => session */
 	private array $sessions = [];
 
-	public function __construct(private PortalRegistry $registry, private PluginTranslator $translator, private int $maxBlocks) {}
+	public function __construct(private PortalRegistry $registry, private TranslatorInterface $translator, private int $maxBlocks) {}
 
 	public function session(Player $player) : ?EditSession {
 		return $this->sessions[$player->getId()] ?? null;

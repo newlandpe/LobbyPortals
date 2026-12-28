@@ -30,6 +30,7 @@ namespace Newlandpe\LobbyPortals;
 use Newlandpe\Language\PluginTranslator;
 use Newlandpe\LobbyPortals\command\PortalCommand;
 use Newlandpe\LobbyPortals\edit\Editor;
+use Newlandpe\LobbyPortals\i18n\PrefixedTranslator;
 use Newlandpe\LobbyPortals\listener\EditListener;
 use Newlandpe\LobbyPortals\listener\PortalListener;
 use Newlandpe\LobbyPortals\portal\PortalRegistry;
@@ -42,11 +43,11 @@ final class Main extends PluginBase {
 		$this->saveDefaultConfig();
 		$this->saveResource("languages/en_US.yml");
 		$this->saveResource("languages/uk_UA.yml");
-		$translator = PluginTranslator::fromDirectory(
+		$translator = new PrefixedTranslator(PluginTranslator::fromDirectory(
 			$this,
 			$this->getDataFolder() . "languages",
 			defaultLocale: (string) $this->getConfig()->get("language", "en_US")
-		);
+		));
 		$registry = new PortalRegistry(new Config($this->getDataFolder() . "portals.yml", Config::YAML));
 		$editor = new Editor($registry, $translator, (int) $this->getConfig()->get("max-canvas-blocks", 4096));
 		$this->getServer()->getCommandMap()->register("lobbyportals", new PortalCommand($this, $registry, $editor, $translator));

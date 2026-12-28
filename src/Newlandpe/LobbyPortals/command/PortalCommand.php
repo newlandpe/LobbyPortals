@@ -27,7 +27,7 @@ declare(strict_types=1);
 
 namespace Newlandpe\LobbyPortals\command;
 
-use Newlandpe\Language\PluginTranslator;
+use Newlandpe\Language\TranslatorInterface;
 use Newlandpe\LobbyPortals\edit\Editor;
 use Newlandpe\LobbyPortals\Main;
 use Newlandpe\LobbyPortals\portal\Canvas;
@@ -43,7 +43,7 @@ final class PortalCommand extends Command implements PluginOwned {
 		private Main $plugin,
 		private PortalRegistry $registry,
 		private Editor $editor,
-		private PluginTranslator $translator
+		private TranslatorInterface $translator
 	) {
 		parent::__construct(
 			"portal",
