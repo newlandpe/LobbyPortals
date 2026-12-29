@@ -1,3 +1,5 @@
+<img src=".github/logo.png" align="right" width="128" alt="LobbyPortals logo">
+
 # LobbyPortals
 
 [![Build](https://github.com/newlandpe/LobbyPortals/actions/workflows/build.yml/badge.svg)](https://github.com/newlandpe/LobbyPortals/actions/workflows/build.yml)
