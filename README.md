@@ -1,6 +1,4 @@
-# <img src=".github/logo.png" align="right" width="128" alt="LobbyPortals logo">LobbyPortals
-
-[![Build](https://github.com/newlandpe/LobbyPortals/actions/workflows/build.yml/badge.svg)](https://github.com/newlandpe/LobbyPortals/actions/workflows/build.yml)
+# <img src=".github/logo.png" align="right" width="128" alt="LobbyPortals logo">LobbyPortals [![Build](https://github.com/newlandpe/LobbyPortals/actions/workflows/build.yml/badge.svg)](https://github.com/newlandpe/LobbyPortals/actions/workflows/build.yml)
 
 LobbyPortals is an Axolotl-PM lobby plugin that turns any blocks into portals which run a command when a player touches them.
 
